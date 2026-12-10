@@ -1,8 +1,8 @@
 
 'use strict';
-import {labelStrengths,magneticPosition,pointPosition} from './model.js?v=spotlight-20261210';
+import {labelStrengths,magneticPosition,pointPosition} from './model.js?v=fund-cta-20261210';
 import {IntroSequence} from '/product-picker/assets/intro-sequence-v1.js?v=onboarding-nudge-20261111';
-import {PRODUCTS,PRODUCT_MATRIX} from './data.js?v=spotlight-20261210';
+import {PRODUCTS,PRODUCT_MATRIX} from './data.js?v=fund-cta-20261210';
 const $=selector=>document.querySelector(selector);
 const state={row:1,col:1,cardIndex:0,tutorialDismissed:false};
 const positions=['Слева сверху','По центру сверху','Справа сверху','Слева по центру','В центре','Справа по центру','Слева снизу','По центру снизу','Справа снизу'];

@@ -6,7 +6,8 @@ export const PRODUCTS = {
     "description": "Зарабатывайте на росте акций и дивидендах",
     "image": "./assets/stocks.png",
     "crop": null,
-    "action": "К открытию"
+    "action": "Открыть инвестиционный счет",
+    "actionTone": "dark"
   },
   "gold": {
     "id": "gold",
@@ -15,7 +16,8 @@ export const PRODUCTS = {
     "description": "Добавьте в портфель реальное золото",
     "image": "./assets/income-fund.png",
     "crop": null,
-    "action": "К открытию"
+    "action": "Открыть инвестиционный счет",
+    "actionTone": "dark"
   },
   "currency": {
     "id": "currency",
@@ -24,7 +26,8 @@ export const PRODUCTS = {
     "description": "Получайте потенциальный доход в привязке к валюте",
     "image": "./assets/currency-bonds.png",
     "crop": null,
-    "action": "К открытию"
+    "action": "Открыть инвестиционный счет",
+    "actionTone": "dark"
   },
   "floating": {
     "id": "floating",
@@ -33,7 +36,8 @@ export const PRODUCTS = {
     "description": "Получайте доход без постоянного контроля",
     "image": "./assets/income-fund.png",
     "crop": null,
-    "action": "К открытию"
+    "action": "Открыть инвестиционный счет",
+    "actionTone": "dark"
   },
   "cfa": {
     "id": "cfa",
@@ -64,7 +68,8 @@ export const PRODUCTS = {
     "description": "Инвестируйте консервативно без сложных решений",
     "image": "./assets/stocks.png",
     "crop": null,
-    "action": "К открытию"
+    "action": "Открыть инвестиционный счет",
+    "actionTone": "dark"
   },
   "alwaysPlus": {
     "id": "alwaysPlus",
@@ -73,7 +78,8 @@ export const PRODUCTS = {
     "description": "Инвестируйте без лишних усилий и тревоги",
     "image": "./assets/income-fund.png",
     "crop": null,
-    "action": "К открытию"
+    "action": "Открыть инвестиционный счет",
+    "actionTone": "dark"
   },
   "deposit": {
     "id": "deposit",
@@ -91,7 +97,8 @@ export const PRODUCTS = {
     "description": "Вкладывайте в облигации крупных компаний России",
     "image": "./assets/corporate-bonds.png",
     "crop": null,
-    "action": "К открытию"
+    "action": "Открыть инвестиционный счет",
+    "actionTone": "dark"
   },
   "savingsBase": {
     "id": "savingsBase",

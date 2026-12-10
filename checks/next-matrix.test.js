@@ -22,6 +22,8 @@ test('New rates and actions use the provided matrix, not the previous travel/TOP
  assert.equal(PRODUCTS.savingsBase.terms,'до 12.7% годовых');
  assert.equal(PRODUCTS.daily.terms,'12% годовых');
  assert.equal(PRODUCTS.cfa.action,'К покупке');
- assert.ok(Object.values(PRODUCTS).filter(p=>p.id!=='cfa').every(p=>p.action==='К открытию'));
+ const funds=['stocks','gold','currency','floating','government','alwaysPlus','corporate'];
+ for(const id of funds){assert.equal(PRODUCTS[id].action,'Открыть инвестиционный счет');assert.equal(PRODUCTS[id].actionTone,'dark');}
+ for(const id of ['savingsPromo','deposit','savingsBase','daily']){assert.equal(PRODUCTS[id].action,'К открытию');assert.notEqual(PRODUCTS[id].actionTone,'dark');}
  assert.ok(!PRODUCTS.travel&&!PRODUCTS.tops);
 });
