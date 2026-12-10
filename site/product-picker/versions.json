@@ -155,5 +155,14 @@
     "menuOrder": 0,
     "file": "variants/v18-feedback/index.html",
     "revision": "travel17-20261120"
+  },
+  {
+    "id": "v19",
+    "title": "Новый подборщик",
+    "note": "Новый дизайн по Figma295:2899 и отдельная матрица 3×3: 12 продуктов, три ячейки с двумя карточками.",
+    "app": "next",
+    "hidden": false,
+    "menuOrder": -1,
+    "file": "variants/v19-next/index.html"
   }
 ]
