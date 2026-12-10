@@ -1,8 +1,8 @@
 
 'use strict';
-import {labelStrengths,magneticPosition,pointPosition} from './model.js?v=magnet-20261210';
+import {labelStrengths,magneticPosition,pointPosition} from './model.js?v=spotlight-20261210';
 import {IntroSequence} from '/product-picker/assets/intro-sequence-v1.js?v=onboarding-nudge-20261111';
-import {PRODUCTS,PRODUCT_MATRIX} from './data.js?v=magnet-20261210';
+import {PRODUCTS,PRODUCT_MATRIX} from './data.js?v=spotlight-20261210';
 const $=selector=>document.querySelector(selector);
 const state={row:1,col:1,cardIndex:0,tutorialDismissed:false};
 const positions=['Слева сверху','По центру сверху','Справа сверху','Слева по центру','В центре','Справа по центру','Слева снизу','По центру снизу','Справа снизу'];
@@ -118,8 +118,16 @@ class ProductCard{
   return true;
  }
 }
-const measureControl=()=>$('.device').style.setProperty('--control-top',$('.control-wrap').offsetTop+'px');
-new ResizeObserver(measureControl).observe($('#app'));measureControl();
+const measureControl=()=>{
+ const device=$('.device'),frame=device.getBoundingClientRect(),field=control.getBoundingClientRect();
+ const sx=frame.width/device.offsetWidth,sy=frame.height/device.offsetHeight;
+ // Match the opening to the real field, including phone scaling and safe areas.
+ for(const [name,value]of Object.entries({left:(field.left-frame.left)/sx,top:(field.top-frame.top)/sy,width:field.width/sx,height:field.height/sy}))device.style.setProperty('--control-'+name,value+'px');
+ device.style.setProperty('--control-radius',getComputedStyle(control).borderTopLeftRadius);
+};
+const spotlightObserver=new ResizeObserver(measureControl);
+for(const element of [$('#app'),control])spotlightObserver.observe(element);
+measureControl();
 const productCard=new ProductCard($('#product-card'),PRODUCTS);
 tutorialSequence=new IntroSequence({element:$('#onboarding'),motionTarget:mover.querySelector('img'),shouldShow:()=>!state.tutorialDismissed&&installGate.hidden,interfaceReady});
 function dismissTutorial(){state.tutorialDismissed=true;tutorialSequence.cancel();}
