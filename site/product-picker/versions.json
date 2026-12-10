@@ -163,6 +163,7 @@
     "app": "next",
     "hidden": false,
     "menuOrder": -1,
-    "file": "variants/v19-next/index.html"
+    "file": "variants/v19-next/index.html",
+    "revision": "next-20261210"
   }
 ]
