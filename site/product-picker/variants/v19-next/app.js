@@ -1,14 +1,17 @@
 
 'use strict';
-import {labelStrengths,rateRange,rateChange} from './model.js?v=next-20261210';
+import {labelStrengths,magneticPosition,pointPosition} from './model.js?v=magnet-20261210';
 import {IntroSequence} from '/product-picker/assets/intro-sequence-v1.js?v=onboarding-nudge-20261111';
-import {PRODUCTS,PRODUCT_MATRIX} from './data.js?v=next-20261210';
+import {PRODUCTS,PRODUCT_MATRIX} from './data.js?v=magnet-20261210';
 const $=selector=>document.querySelector(selector);
 const state={row:1,col:1,cardIndex:0,tutorialDismissed:false};
 const positions=['Слева сверху','По центру сверху','Справа сверху','Слева по центру','В центре','Справа по центру','Слева снизу','По центру снизу','Справа снизу'];
 const field=$('#field'),control=$('#control'),mover=$('#mover');
 let announcementTimer,returnFocus=null,sheetProduct=null,dragPointer=null;
 let tutorialSequence;
+let dragPosition=null,dragMagnet=null,grabOffset={x:0,y:0},arrivalAnimation=null,movementRevision=0;
+function cancelArrival(){movementRevision++;arrivalAnimation?.cancel();arrivalAnimation=null;}
+function positionMover(x,y){mover.style.left=x+'px';mover.style.top=y+'px';}
 const axisLabels={top:$('.top-label'),bottom:$('.bottom-label'),left:$('.left-label'),right:$('.right-label')};
 function emphasizeLabels(row=state.row,col=state.col){
  for(const [axis,strength]of Object.entries(labelStrengths(row,col))){
@@ -61,9 +64,7 @@ class ProductCard{
    view.dataset.product=product.id;view.inert=true;
    view.querySelector('[data-slot=title]').textContent=product.name;
    view.querySelector('[data-slot=description]').textContent=product.description;
-   const terms=view.querySelector('[data-slot=terms]'),rate=rateRange(product.terms);
-   if(rate){const value=document.createElement('span');value.className='rate-value';value.textContent=rate.text;terms.replaceChildren(document.createTextNode(product.terms.slice(0,rate.start)),value,document.createTextNode(product.terms.slice(rate.end)));}
-   else terms.textContent=product.terms;view.querySelector('[data-slot=terms]').style.opacity=product.termsMuted?'.4':'1';
+   view.querySelector('[data-slot=terms]').textContent=product.terms;
    if(product.crop){const crop=product.crop;image.style.left=crop.left+'%';image.style.top=crop.top+'%';image.style.width=crop.size+'%';image.style.height=crop.size+'%';}
    else view.querySelector('[data-slot=image]').classList.add('show-whole-image');
    element.append(view);
@@ -91,14 +92,6 @@ class ProductCard{
   if(!next.image.getAttribute('src'))next.image.src=PRODUCTS[id].image;
   return this.pending=this.present(id,next,request,silent);
  }
- highlightRate(previous,next,silent){
-  clearTimeout(this.rateTimer);
-  for(const entry of this.views.values())entry.view.querySelector('.rate-value')?.removeAttribute('data-change');
-  if(silent||!previous)return;
-  const before=PRODUCTS[previous.view.dataset.product],after=PRODUCTS[next.view.dataset.product];
-  const change=rateChange(rateRange(before.terms),rateRange(after.terms)),value=next.view.querySelector('.rate-value');
-  if(change&&value){value.dataset.change=change;this.rateTimer=setTimeout(()=>value.removeAttribute('data-change'),1600);}
- }
  async present(id,next,request,silent){
   try{await next.image.decode();}catch{}
   if(request!==this.request||!next.image.naturalWidth)return false;
@@ -116,7 +109,6 @@ class ProductCard{
   const slots={image:'product-image',icon:'hero-icon',title:'hero-name',terms:'product-note'};
   for(const [slot,id]of Object.entries(slots))next.view.querySelector('[data-slot='+slot+']').id=id;
   this.syncLayout();
-  this.highlightRate(previous,next,silent);
   this.updateAction(PRODUCTS[id]);
   if(!previous)next.view.style.transition='none';
   // Commit the transparent frame before starting the opacity transition.
@@ -138,23 +130,55 @@ function render({silent=false}={}){
  const pagination=$('#product-pagination');
  if(pagination.dataset.products!==ids.join('|')){pagination.dataset.products=ids.join('|');pagination.replaceChildren();if(ids.length>1)for(let i=0;i<ids.length;i++){const button=document.createElement('button');button.dataset.productPage=i;button.setAttribute('aria-label','Показать: '+PRODUCTS[ids[i]].name);const dot=document.createElement('span');dot.className='page-dot';dot.setAttribute('aria-hidden','true');button.append(dot);pagination.append(button);}}
  pagination.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-current',String(i===state.cardIndex)));
- const x=3+state.col*86,y=3+state.row*86;mover.style.left=x+'px';mover.style.top=y+'px';
+ const {x,y}=pointPosition(state.row,state.col);positionMover(x,y);
  const position=positions[state.row*3+state.col];mover.setAttribute('aria-label',position+'. '+p.name+'. Двигайте стрелками');
  $('#grid-targets').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.row)===state.row&&Number(button.dataset.col)===state.col)));
  tutorialSequence.request(cardReady);
  clearTimeout(announcementTimer);announcementTimer=setTimeout(()=>{$('#announcement').textContent=position+'. '+ids.map(id=>PRODUCTS[id].name).join(', ')+'. '+ids.length+' '+(ids.length===1?'продукт':'продукта')+'.';},180);
 }
-function choose(row,col){row=clamp(row);col=clamp(col);dismissTutorial();if(row===state.row&&col===state.col)return;state.row=row;state.col=col;state.cardIndex=0;render();}
+function choose(row,col){cancelArrival();row=clamp(row);col=clamp(col);dismissTutorial();if(row===state.row&&col===state.col){const point=pointPosition(row,col);positionMover(point.x,point.y);return;}state.row=row;state.col=col;state.cardIndex=0;render();}
 for(let row=0;row<3;row++)for(let col=0;col<3;col++){
  const button=document.createElement('button');button.className='grid-point';button.dataset.row=row;button.dataset.col=col;button.style.left=(3+col*86)+'px';button.style.top=(3+row*86)+'px';button.setAttribute('aria-label',positions[row*3+col]);button.setAttribute('aria-pressed','false');button.tabIndex=-1;$('#grid-targets').append(button);
 }
-function moveFromPointer(e){const r=field.getBoundingClientRect();const sx=r.width/178,sy=r.height/178,row=((e.clientY-r.top)/sy-3)/86,col=((e.clientX-r.left)/sx-3)/86;choose(Math.round(row),Math.round(col));emphasizeLabels(row,col);}
-// Safari can consider programmatic focus after a touch to be focus-visible.
+function moveFromPointer(e){
+ const r=field.getBoundingClientRect(),sx=r.width/178,sy=r.height/178;
+ const result=magneticPosition((e.clientX-r.left)/sx-grabOffset.x,(e.clientY-r.top)/sy-grabOffset.y,dragMagnet);
+ dragPosition=result;dragMagnet=result.snapped?{row:result.row,col:result.col}:null;
+ positionMover(result.x,result.y);
+ if(result.snapped)choose(result.row,result.col);
+ emphasizeLabels((result.y-3)/86,(result.x-3)/86);
+}
+function settle(row,col){
+ cancelArrival();const revision=movementRevision;
+ const from={x:parseFloat(mover.style.left),y:parseFloat(mover.style.top)},to=pointPosition(row,col);
+ positionMover(to.x,to.y);
+ if(Math.hypot(from.x-to.x,from.y-to.y)<.5||matchMedia('(prefers-reduced-motion: reduce)').matches){choose(row,col);emphasizeLabels();return;}
+ const animation=arrivalAnimation=mover.animate([{left:from.x+'px',top:from.y+'px'},{left:to.x+'px',top:to.y+'px'}],{duration:140,easing:'cubic-bezier(.2,.8,.2,1)'});
+ animation.finished.then(()=>{if(revision===movementRevision){choose(row,col);emphasizeLabels();}}).catch(()=>{});
+}
+// Only the artwork moves; a press near the ring edge keeps its grab offset.
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard-navigation'),{capture:true});
 document.addEventListener('keydown',()=>document.documentElement.classList.add('keyboard-navigation'),{capture:true});
-control.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();dragPointer=e.pointerId;control.setPointerCapture(e.pointerId);field.classList.add('dragging');mover.focus({preventScroll:true});moveFromPointer(e);});
+control.addEventListener('pointerdown',e=>{
+ if(e.button!==0||dragPointer!==null)return;
+ e.preventDefault();dismissTutorial();
+ const f=field.getBoundingClientRect(),m=mover.getBoundingClientRect(),sx=f.width/178,sy=f.height/178;
+ const current={x:(m.x+m.width/2-f.x)/sx,y:(m.y+m.height/2-f.y)/sy};
+ const grabbingMover=!!e.target.closest('#mover');
+ grabOffset=grabbingMover?{x:(e.clientX-f.x)/sx-current.x,y:(e.clientY-f.y)/sy-current.y}:{x:0,y:0};
+ cancelArrival();positionMover(current.x,current.y);dragMagnet=null;
+ dragPointer=e.pointerId;control.setPointerCapture(e.pointerId);field.classList.add('dragging');mover.focus({preventScroll:true});moveFromPointer(e);
+});
 control.addEventListener('pointermove',e=>{if(e.pointerId===dragPointer)moveFromPointer(e);});
-function endDrag(e){if(e.pointerId!==dragPointer)return;emphasizeLabels();dragPointer=null;field.classList.remove('dragging');if(control.hasPointerCapture(e.pointerId))control.releasePointerCapture(e.pointerId);}
+function endDrag(e){
+ if(e.pointerId!==dragPointer)return;
+ const cancelled=e.type!=='pointerup';
+ if(!cancelled)moveFromPointer(e);
+ const target=cancelled?{row:state.row,col:state.col}:dragPosition;
+ dragPointer=null;dragMagnet=null;dragPosition=null;field.classList.remove('dragging');
+ if(control.hasPointerCapture(e.pointerId))control.releasePointerCapture(e.pointerId);
+ settle(target.row,target.col);
+}
 for(const event of ['pointerup','pointercancel','lostpointercapture'])control.addEventListener(event,endDrag);
 $('#grid-targets').addEventListener('click',e=>{const b=e.target.closest('[data-row]');if(b)choose(Number(b.dataset.row),Number(b.dataset.col));});
 mover.addEventListener('keydown',e=>{let row=state.row,col=state.col;if(e.key==='ArrowUp')row--;else if(e.key==='ArrowDown')row++;else if(e.key==='ArrowLeft')col--;else if(e.key==='ArrowRight')col++;else if(/^[1-9]$/.test(e.key)){const n=Number(e.key)-1;row=Math.floor(n/3);col=n%3;}else if(e.key==='Home'){row=0;col=0;}else if(e.key==='End'){row=2;col=2;}else return;e.preventDefault();choose(row,col);});
@@ -172,13 +196,13 @@ function openSheet(id){
  $('#app').inert=true;$('#sheet-backdrop').hidden=false;$('#sheet').scrollTop=0;$('#close-sheet').focus({preventScroll:true});
 }
 $('#help').addEventListener('click',()=>openSheet());
-$('#reset').addEventListener('click',()=>{state.row=1;state.col=1;state.cardIndex=0;state.tutorialDismissed=false;render();});
+$('#reset').addEventListener('click',()=>{cancelArrival();state.row=1;state.col=1;state.cardIndex=0;state.tutorialDismissed=false;render();});
 $('#dismiss-onboarding').addEventListener('click',dismissTutorial);
 for(const id of ['close-sheet','sheet-done'])$('#'+id).addEventListener('click',closeSheet);
 $('#sheet-backdrop').addEventListener('click',e=>{if(e.target===e.currentTarget)closeSheet();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#sheet-backdrop').hidden)closeSheet();else dismissTutorial();}if(e.key==='Tab'&&!$('#sheet-backdrop').hidden){const buttons=[...$('#sheet').querySelectorAll('button')];const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 window.pickerSnapshot=()=>({risk:1-state.row/2,access:state.col/2,payout:null,cardIndex:state.cardIndex,scrollTop:0,openDetails:[],tutorialDismissed:state.tutorialDismissed,sheetProduct,sheetScroll:$('#sheet').scrollTop});
-window.restorePicker=s=>{if(!s)return;if(Number.isFinite(s.risk))state.row=clamp(Math.round((1-s.risk)*2));if(Number.isFinite(s.access))state.col=clamp(Math.round(s.access*2));if(Number.isInteger(s.cardIndex))state.cardIndex=s.cardIndex;if('tutorialDismissed'in s)state.tutorialDismissed=!!s.tutorialDismissed;render({silent:true});if(s.sheetProduct&&(s.sheetProduct==='help'||PRODUCTS[s.sheetProduct])){openSheet(s.sheetProduct);$('#sheet').scrollTop=s.sheetScroll||0;}else closeSheet();};
+window.restorePicker=s=>{if(!s)return;cancelArrival();if(Number.isFinite(s.risk))state.row=clamp(Math.round((1-s.risk)*2));if(Number.isFinite(s.access))state.col=clamp(Math.round(s.access*2));if(Number.isInteger(s.cardIndex))state.cardIndex=s.cardIndex;if('tutorialDismissed'in s)state.tutorialDismissed=!!s.tutorialDismissed;render({silent:true});if(s.sheetProduct&&(s.sheetProduct==='help'||PRODUCTS[s.sheetProduct])){openSheet(s.sheetProduct);$('#sheet').scrollTop=s.sheetScroll||0;}else closeSheet();};
 addEventListener('resize',resize);resize();render();
 
 
