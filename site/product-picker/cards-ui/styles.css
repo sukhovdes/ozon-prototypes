@@ -9,9 +9,9 @@
 
 .top-island { padding-bottom:0 }
 .product-preview, .mobile .product-preview {
-  --side:40px;
-  --inside:12px;
-  padding-inline:var(--side);
+  /* Show 16px of the adjacent panel beyond the 8px gutter on either side. */
+  width:100%;
+  padding-inline:24px;
   height:298px;
   margin-top:0;
 }
@@ -28,7 +28,7 @@
   width:100%;
   height:100%;
   align-content:start;
-  padding-inline:var(--inside);
+  padding-inline:16px;
   isolation:isolate;
 }
 .product-card-view::before {
@@ -49,11 +49,9 @@
 .swiping .paired .product-copy,.placing .product-copy { transition:none }
 .open-product.investment-account { padding-inline:14px }
 @media (max-width:374px) {
-  .product-preview,.mobile .product-preview { --side:32px; --inside:10px }
   .open-product.investment-account { font-size:15px; padding-inline:10px }
 }
 @media (max-width:350px) {
-  .product-preview,.mobile .product-preview { --side:28px; --inside:10px }
   .open-product.investment-account { font-size:14px; padding-inline:8px }
   .product-description { font-size:15px; line-height:21px }
   .product-rate { font-size:24px }
