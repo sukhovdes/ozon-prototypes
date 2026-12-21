@@ -176,5 +176,27 @@
     "menuOrder": -0.5,
     "file": "peek/index.html",
     "revision": "peek-20261221"
+  },
+  {
+    "id": "v21",
+    "title": "А · Поле без фона",
+    "note": "Белые карточки продуктов и точки без подложки.",
+    "app": "cards-a",
+    "hidden": false,
+    "experimental": true,
+    "menuOrder": -0.4,
+    "file": "cards-a/index.html",
+    "revision": "cards-20261221"
+  },
+  {
+    "id": "v22",
+    "title": "Б · Поле с фоном",
+    "note": "Белые карточки продуктов и поле с подложкой.",
+    "app": "cards-b",
+    "hidden": false,
+    "experimental": true,
+    "menuOrder": -0.3,
+    "file": "cards-b/index.html",
+    "revision": "cards-20261221"
   }
 ]
