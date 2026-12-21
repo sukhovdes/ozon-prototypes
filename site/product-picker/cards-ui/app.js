@@ -4,7 +4,7 @@ import {labelStrengths,magneticPosition,pointPosition} from '../peek/model.js?v=
 import {IntroSequence} from '/product-picker/assets/intro-sequence-v1.js?v=onboarding-nudge-20261111';
 import {PRODUCTS,PRODUCT_MATRIX} from '../peek/data.js?v=peek-20261221-3';
 // The glass study ships smaller exports of the three large illustrations.
-const compactArt=document.documentElement.dataset.variant==='cards-c';
+const compactArt=['cards-c','cards-d','cards-e'].includes(document.documentElement.dataset.variant);
 function productImage(src){
  const file=src.split('/').pop();
  if(compactArt&&['savings.png','daily.png','digital-assets.png'].includes(file))return './'+file;

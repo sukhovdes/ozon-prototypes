@@ -1,0 +1,19 @@
+{
+  "id": "/product-picker/cards-d/",
+  "name": "Карточки Г · Компактное поле",
+  "short_name": "Карточки Г",
+  "lang": "ru",
+  "start_url": "/product-picker/cards-d/",
+  "scope": "/product-picker/cards-d/",
+  "display": "standalone",
+  "background_color": "#e6efff",
+  "theme_color": "#e6efff",
+  "icons": [
+    {
+      "src": "/product-picker/assets/v09-00-safecc1.png",
+      "sizes": "1080x1080",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

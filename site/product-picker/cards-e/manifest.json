@@ -1,0 +1,19 @@
+{
+  "id": "/product-picker/cards-e/",
+  "name": "Карточки Д · Стеклянные карточки",
+  "short_name": "Карточки Д",
+  "lang": "ru",
+  "start_url": "/product-picker/cards-e/",
+  "scope": "/product-picker/cards-e/",
+  "display": "standalone",
+  "background_color": "#e6efff",
+  "theme_color": "#e6efff",
+  "icons": [
+    {
+      "src": "/product-picker/assets/v09-00-safecc1.png",
+      "sizes": "1080x1080",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
