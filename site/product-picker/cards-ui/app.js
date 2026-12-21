@@ -3,6 +3,13 @@
 import {labelStrengths,magneticPosition,pointPosition} from '../peek/model.js?v=peek-20261221';
 import {IntroSequence} from '/product-picker/assets/intro-sequence-v1.js?v=onboarding-nudge-20261111';
 import {PRODUCTS,PRODUCT_MATRIX} from '../peek/data.js?v=peek-20261221-3';
+// The glass study ships smaller exports of the three large illustrations.
+const compactArt=document.documentElement.dataset.variant==='cards-c';
+function productImage(src){
+ const file=src.split('/').pop();
+ if(compactArt&&['savings.png','daily.png','digital-assets.png'].includes(file))return './'+file;
+ return new URL('../peek/'+src,import.meta.url).href;
+}
 const $=selector=>document.querySelector(selector);
 const state={row:1,col:1,cardIndex:0,tutorialDismissed:false};
 const positions=['Слева сверху','По центру сверху','Справа сверху','Слева по центру','В центре','Справа по центру','Слева снизу','По центру снизу','Справа снизу'];
@@ -93,7 +100,7 @@ class ProductCard{
   this.stopDrag();
   const entries=matches().map(key=>this.views.get(key));
   for(const {image,view} of entries){
-   if(!image.hasAttribute('src'))image.src=new URL('../peek/'+PRODUCTS[view.dataset.product].image,import.meta.url).href;
+   if(!image.hasAttribute('src'))image.src=productImage(PRODUCTS[view.dataset.product].image);
   }
   const next=this.views.get(id),request=++this.request;
   // Both slides are already on screen during a swipe. Don't pause for decoding again.
