@@ -8,17 +8,17 @@
 }
 
 /* Figma 303:1962 — 374 × 360 on the 375 × 812 desktop frame. */
-:is([data-variant="cards-c"],.compact-picker) .control-wrap {
+:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .control-wrap {
   --safe-bottom:0px;
   height:360px;
   padding:0;
 }
-:is([data-variant="cards-c"],.compact-picker):not(.mobile) .top-island {
+:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]):not(.mobile) .top-island {
   height:452px;
   justify-content:space-between;
 }
-.mobile:is([data-variant="cards-c"],.compact-picker) .app { padding-bottom:0 }
-.mobile:is([data-variant="cards-c"],.compact-picker) .control-wrap {
+.mobile:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .app { padding-bottom:0 }
+.mobile:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .control-wrap {
   --safe-bottom:env(safe-area-inset-bottom,0px);
   width:100%;
   height:calc(clamp(320px,(100dvh - env(safe-area-inset-top,0px) - var(--safe-bottom)) * .44335,390px) + var(--safe-bottom));
@@ -29,13 +29,13 @@
   background:linear-gradient(180deg,rgba(0,26,52,.04),rgba(0,26,52,0));
   box-shadow:none;
 }
-:is([data-variant="cards-c"],.compact-picker) .labels { bottom:var(--safe-bottom) }
-:is([data-variant="cards-c"],.compact-picker) .label { font-size:14px }
-:is([data-variant="cards-c"],.compact-picker) .top-label { top:16px }
-:is([data-variant="cards-c"],.compact-picker) .bottom-label { bottom:16px }
-:is([data-variant="cards-c"],.compact-picker) .left-label { left:26px }
-:is([data-variant="cards-c"],.compact-picker) .right-label { right:22px; top:calc(50% - .5px) }
-:is([data-variant="cards-c"],.compact-picker) .field { top:calc((100% - var(--safe-bottom)) / 2 - 89px) }
+:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .labels { bottom:var(--safe-bottom) }
+:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .label { font-size:14px }
+:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .top-label { top:16px }
+:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .bottom-label { bottom:16px }
+:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .left-label { left:26px }
+:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .right-label { right:22px; top:calc(50% - .5px) }
+:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .field { top:calc((100% - var(--safe-bottom)) / 2 - 89px) }
 
 .top-island { padding-bottom:0 }
 .product-preview, .mobile .product-preview {
@@ -45,7 +45,7 @@
   height:298px;
   margin-top:0;
 }
-:is([data-variant="cards-c"],.compact-picker) .product-preview { padding-inline:16px }
+:is([data-variant="cards-c"],[data-variant="cards-d"],[data-variant="cards-e"]) .product-preview { padding-inline:16px }
 .mobile .product-preview { flex:1; height:auto; max-height:354px; margin-block:auto }
 .product-pagination { margin:0; height:42px }
 .tooltip { top:auto; bottom:calc(100% - var(--control-top) + 10px) }
@@ -88,7 +88,7 @@
   .product-rate { font-size:24px }
 }
 
-/* D and E keep the original 178px coordinates for dragging and snapping.
+/* D keeps the original 178px coordinates for dragging and snapping.
    Scale the pitch only, restoring the 48px targets and 58px thumb. */
 .compact-picker .field {
   --pitch-scale:calc(68 / 86);
@@ -119,26 +119,7 @@
 
 /* E uses the original carousel surface from peek/styles.css, edge to edge. */
 [data-variant="cards-e"] .control-wrap { width:100% }
-[data-variant="cards-e"] .device {
-  background:
-    radial-gradient(ellipse 75% 34% at 0% 19%,#b5d5ff,transparent 95%),
-    radial-gradient(ellipse 71% 28% at 104% 39%,#c2caff,transparent 95%),
-    radial-gradient(ellipse 60% 24% at 24% 51%,#c7efff,transparent 100%),
-    var(--floor);
-}
-/* Clip offscreen slides horizontally but keep the shadow above and below. */
-[data-variant="cards-e"] .product-preview { overflow:clip visible }
 [data-variant="cards-e"] .product-card-view::before {
-  background:
-    linear-gradient(130deg,#ffffff91,transparent 29%,#ffffff38 52%,transparent 73%,#ffffff70),
-    linear-gradient(165deg,#ffffff61,#ffffff30 55%,#ffffff50);
-  border:1px solid #ffffff96;
-  box-shadow:
-    inset 1px 2px 1px #ffffffed,
-    inset -1px -2px 1px #fff9,
-    inset 0 0 12px 1px #ffffff87,
-    inset 0 -5px 16px #7896ce24,
-    0 4px 14px #30528d14;
-  -webkit-backdrop-filter:blur(18px) saturate(135%);
-  backdrop-filter:blur(18px) saturate(135%);
+  /* Same finish as the carousel field. Border and inset shadow are shared above. */
+  background:linear-gradient(180deg,#fff,rgba(255,255,255,.3));
 }

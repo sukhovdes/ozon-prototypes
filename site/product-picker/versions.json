@@ -224,12 +224,12 @@
   {
     "id": "v25",
     "title": "Д · Стеклянные карточки",
-    "note": "Полупрозрачные карточки и белое компактное поле на всю ширину.",
+    "note": "Карточки в стиле «Карусели продуктов» и белое поле на всю ширину с шагом точек 86 px.",
     "app": "cards-e",
     "hidden": false,
     "experimental": true,
     "menuOrder": -0.05,
     "file": "cards-e/index.html",
-    "revision": "liquid-20261221-2"
+    "revision": "carousel-20261221-3"
   }
 ]

@@ -1,1 +1,1 @@
-importScripts('../cards-ui/worker.js?v=liquid-20261221-2');
+importScripts('../cards-ui/worker.js?v=carousel-20261221-3');
