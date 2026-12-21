@@ -50,7 +50,7 @@ export const PRODUCTS = {
   },
   "savingsPromo": {
     "id": "savingsPromo",
-    "name": "Накопительный счёт с маркет ставкой",
+    "name": "Накопительный счёт",
     "terms": "15,1% годовых",
     "description": "Копите и распоряжайтесь деньгами гибко",
     "image": "./assets/savings.png",

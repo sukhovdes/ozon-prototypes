@@ -2,7 +2,7 @@
 'use strict';
 import {labelStrengths,magneticPosition,pointPosition} from './model.js?v=peek-20261221';
 import {IntroSequence} from '/product-picker/assets/intro-sequence-v1.js?v=onboarding-nudge-20261111';
-import {PRODUCTS,PRODUCT_MATRIX} from './data.js?v=peek-20261221';
+import {PRODUCTS,PRODUCT_MATRIX} from './data.js?v=peek-20261221-2';
 const $=selector=>document.querySelector(selector);
 const state={row:1,col:1,cardIndex:0,tutorialDismissed:false};
 const positions=['Слева сверху','По центру сверху','Справа сверху','Слева по центру','В центре','Справа по центру','Слева снизу','По центру снизу','Справа снизу'];
