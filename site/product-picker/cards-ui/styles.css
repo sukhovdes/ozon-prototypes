@@ -120,6 +120,5 @@
 /* E uses the original carousel surface from peek/styles.css, edge to edge. */
 [data-variant="cards-e"] .control-wrap { width:100% }
 [data-variant="cards-e"] .product-card-view::before {
-  /* Same finish as the carousel field. Border and inset shadow are shared above. */
-  background:linear-gradient(180deg,#fff,rgba(255,255,255,.3));
+  background:linear-gradient(180deg,#fff,rgba(255,255,255,.6));
 }
