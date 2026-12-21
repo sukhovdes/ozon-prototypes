@@ -7,46 +7,45 @@
   box-shadow:none;
 }
 
-/* Figma 303:1897 — glass over the blue floor, with room for the bottom safe area. */
+/* Figma 303:1962 — 374 × 360 on the 375 × 812 desktop frame. */
 [data-variant="cards-c"] .control-wrap {
-  --field-tail:36px;
-  width:100%;
-  height:376px;
+  --safe-bottom:0px;
+  height:360px;
   padding:0;
+}
+[data-variant="cards-c"]:not(.mobile) .top-island {
+  height:452px;
+  justify-content:space-between;
 }
 .mobile[data-variant="cards-c"] .app { padding-bottom:0 }
 .mobile[data-variant="cards-c"] .control-wrap {
-  --field-tail:calc(24px + env(safe-area-inset-bottom,0px));
-  height:calc(clamp(320px,(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .43,390px) + var(--field-tail));
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  width:100%;
+  height:calc(clamp(320px,(100dvh - env(safe-area-inset-top,0px) - var(--safe-bottom)) * .44335,390px) + var(--safe-bottom));
 }
 [data-variant="cards-c"] .control {
   border:0;
-  border-radius:24px;
-  background:
-    radial-gradient(ellipse 29% 27% at 100% 0%, #fff4, transparent),
-    radial-gradient(ellipse 28% 22% at 0% 0%, rgba(0,26,52,.012), transparent),
-    linear-gradient(90deg, #dbe5f6, #e3ecfc 13%, #e5eeff 23%, #e5eeff 76%, #e9f2fe 89%, #f0f9fc);
-  box-shadow:inset 1px 0 0 #ffffffc9,inset -1px 0 0 #ffffffc9;
+  border-radius:32px;
+  background:linear-gradient(180deg,rgba(0,26,52,.04),rgba(0,26,52,0));
+  box-shadow:none;
 }
-[data-variant="cards-c"] .labels { inset:16px 16px calc(16px + var(--field-tail)) }
-[data-variant="cards-c"] .top-label { top:0; left:calc(50% - 3px) }
-[data-variant="cards-c"] .bottom-label { bottom:0; left:calc(50% - 3px) }
-[data-variant="cards-c"] .left-label { left:10px }
-[data-variant="cards-c"] .right-label { right:10px; top:calc(50% - 1px) }
-[data-variant="cards-c"] .field {
-  left:calc(50% - 89.5px);
-  top:calc((100% - var(--field-tail)) / 2 - 89px);
-}
-[data-variant="cards-c"] .mover > img { left:-6px; top:-6px }
+[data-variant="cards-c"] .labels { bottom:var(--safe-bottom) }
+[data-variant="cards-c"] .label { font-size:14px }
+[data-variant="cards-c"] .top-label { top:16px }
+[data-variant="cards-c"] .bottom-label { bottom:16px }
+[data-variant="cards-c"] .left-label { left:26px }
+[data-variant="cards-c"] .right-label { right:22px; top:calc(50% - .5px) }
+[data-variant="cards-c"] .field { top:calc((100% - var(--safe-bottom)) / 2 - 89px) }
 
 .top-island { padding-bottom:0 }
 .product-preview, .mobile .product-preview {
-  /* Show 16px of the adjacent panel beyond the 8px gutter on either side. */
+  /* A and B show 16px of the adjacent panel beyond the 8px gutter. */
   width:100%;
   padding-inline:24px;
   height:298px;
   margin-top:0;
 }
+[data-variant="cards-c"] .product-preview { padding-inline:16px }
 .mobile .product-preview { flex:1; height:auto; max-height:354px; margin-block:auto }
 .product-pagination { margin:0; height:42px }
 .tooltip { top:auto; bottom:calc(100% - var(--control-top) + 10px) }

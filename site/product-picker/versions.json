@@ -202,12 +202,12 @@
   {
     "id": "v23",
     "title": "В · Поле с градиентом",
-    "note": "Белые карточки и стеклянное поле с затемнением слева и бликом справа.",
+    "note": "Широкие карточки с отступами 16 px и поле с мягким затемнением сверху.",
     "app": "cards-c",
     "hidden": false,
     "experimental": true,
     "menuOrder": -0.2,
     "file": "cards-c/index.html",
-    "revision": "glass-303-1820"
+    "revision": "field-303-1962"
   }
 ]

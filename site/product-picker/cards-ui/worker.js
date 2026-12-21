@@ -2,9 +2,9 @@
 const base=new URL(self.registration.scope);
 const prefix='ozon-picker-'+base.pathname.split('/').filter(Boolean).pop()+'-';
 const glass=base.pathname.endsWith('/cards-c/');
-const cacheName=prefix+(glass?'glass-303-2':'20261221-3');
+const cacheName=prefix+(glass?'field-303-1962':'20261221-3');
 const files=[
- ...(glass?['../assets/v09-04-dots.svg','../assets/v09-05-mover.svg']:['../peek/assets/mover.svg','../peek/assets/dots.svg']),
+ '../peek/assets/mover.svg','../peek/assets/dots.svg',
  ...['savings.png','daily.png','digital-assets.png'].map(file=>glass?file:'../peek/assets/'+file),
  'index.html','manifest.json','../cards-ui/app.js','../cards-ui/styles.css',
  '../peek/styles.css','../peek/components.css','../peek/model.js','../peek/data.js',
