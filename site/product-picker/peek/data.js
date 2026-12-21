@@ -11,7 +11,7 @@ export const PRODUCTS = {
   },
   "gold": {
     "id": "gold",
-    "name": "Фонд \"Золото\"",
+    "name": "Фонд «Золото»",
     "terms": "до 28% годовых",
     "description": "Добавьте в портфель реальное золото",
     "image": "./assets/income-fund.png",

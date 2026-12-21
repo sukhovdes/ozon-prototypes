@@ -2,7 +2,7 @@
 'use strict';
 import {labelStrengths,magneticPosition,pointPosition} from './model.js?v=peek-20261221';
 import {IntroSequence} from '/product-picker/assets/intro-sequence-v1.js?v=onboarding-nudge-20261111';
-import {PRODUCTS,PRODUCT_MATRIX} from './data.js?v=peek-20261221-2';
+import {PRODUCTS,PRODUCT_MATRIX} from './data.js?v=peek-20261221-3';
 const $=selector=>document.querySelector(selector);
 const state={row:1,col:1,cardIndex:0,tutorialDismissed:false};
 const positions=['Слева сверху','По центру сверху','Справа сверху','Слева по центру','В центре','Справа по центру','Слева снизу','По центру снизу','Справа снизу'];
@@ -147,17 +147,14 @@ class ProductCard{
   const scale=preview.getBoundingClientRect().width/width;
   const peek=Math.min(30,Math.max(24,width*.075));
   let height=0;
-  const names=this.entries.map(({view})=>view.querySelector('h2'));
-  // Keep rate baselines aligned when one name wraps. Measure the natural lines.
-  const nameHeight=Math.max(...names.map(name=>{
-   const range=document.createRange();
-   range.selectNodeContents(name);
-   return range.getClientRects().length*parseFloat(getComputedStyle(name).lineHeight);
-  }));
-  this.element.style.setProperty('--name-height',nameHeight+'px');
-  for(const entry of this.entries){
+  // Align rates across slides by moving the whole stack, keeping the 8px title gap.
+  const titles=this.entries.map(({view})=>view.querySelector('h2').offsetHeight);
+  const tallest=Math.max(...titles);
+  for(const [index,entry] of this.entries.entries()){
    const copy=entry.view.querySelector('.product-copy');
-   height=Math.max(height,copy.offsetHeight);
+   const inset=tallest-titles[index];
+   entry.view.style.paddingTop=inset+'px';
+   height=Math.max(height,inset+copy.offsetHeight);
    if(this.entries.length===1)continue;
    // Measure real line boxes, including wrapped headings and the loaded font.
    const range=document.createRange();
