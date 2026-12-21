@@ -1,10 +1,22 @@
 @import url('../peek/styles.css?v=peek-20261221-3');
 
-/* The two studies share every layout rule. Only the field surface differs. */
+/* The card studies share every layout rule. Only the field surface differs. */
 [data-variant="cards-a"] .control {
   background:transparent;
   border-color:transparent;
   box-shadow:none;
+}
+
+/* Glass from Figma 282:1576. Keep the shadow and rim inside the picker. */
+[data-variant="cards-c"] .control {
+  background:
+    radial-gradient(ellipse 29% 26% at 100% 0%, #fff9, transparent),
+    radial-gradient(ellipse 29% 26% at 0% 0%, rgba(0,26,52,.024), transparent),
+    linear-gradient(90deg, rgba(0,26,52,.049), rgba(0,26,52,.012) 13%, transparent 25%,
+                            transparent 75%, rgba(255,255,255,.32) 88%, #fff 100%),
+    #f5f7fa;
+  border-color:transparent;
+  box-shadow:inset 1px 0 0 rgba(255,255,255,.86), inset -1px 0 0 #fff;
 }
 
 .top-island { padding-bottom:0 }

@@ -198,5 +198,16 @@
     "menuOrder": -0.3,
     "file": "cards-b/index.html",
     "revision": "cards-20261221"
+  },
+  {
+    "id": "v23",
+    "title": "В · Поле с градиентом",
+    "note": "Белые карточки и стеклянное поле с затемнением слева и бликом справа.",
+    "app": "cards-c",
+    "hidden": false,
+    "experimental": true,
+    "menuOrder": -0.2,
+    "file": "cards-c/index.html",
+    "revision": "glass-20261221"
   }
 ]
