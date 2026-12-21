@@ -1,23 +1,43 @@
 @import url('../peek/styles.css?v=peek-20261221-3');
 
-/* The card studies share every layout rule. Only the field surface differs. */
+/* Shared card layout with independent field treatments. */
 [data-variant="cards-a"] .control {
   background:transparent;
   border-color:transparent;
   box-shadow:none;
 }
 
-/* Glass from Figma 282:1576. Keep the shadow and rim inside the picker. */
-[data-variant="cards-c"] .control {
-  background:
-    radial-gradient(ellipse 29% 26% at 100% 0%, #fff9, transparent),
-    radial-gradient(ellipse 29% 26% at 0% 0%, rgba(0,26,52,.024), transparent),
-    linear-gradient(90deg, rgba(0,26,52,.049), rgba(0,26,52,.012) 13%, transparent 25%,
-                            transparent 75%, rgba(255,255,255,.32) 88%, #fff 100%),
-    #f5f7fa;
-  border-color:transparent;
-  box-shadow:inset 1px 0 0 rgba(255,255,255,.86), inset -1px 0 0 #fff;
+/* Figma 303:1897 — glass over the blue floor, with room for the bottom safe area. */
+[data-variant="cards-c"] .control-wrap {
+  --field-tail:36px;
+  width:100%;
+  height:376px;
+  padding:0;
 }
+.mobile[data-variant="cards-c"] .app { padding-bottom:0 }
+.mobile[data-variant="cards-c"] .control-wrap {
+  --field-tail:calc(24px + env(safe-area-inset-bottom,0px));
+  height:calc(clamp(320px,(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .43,390px) + var(--field-tail));
+}
+[data-variant="cards-c"] .control {
+  border:0;
+  border-radius:24px;
+  background:
+    radial-gradient(ellipse 29% 27% at 100% 0%, #fff4, transparent),
+    radial-gradient(ellipse 28% 22% at 0% 0%, rgba(0,26,52,.012), transparent),
+    linear-gradient(90deg, #dbe5f6, #e3ecfc 13%, #e5eeff 23%, #e5eeff 76%, #e9f2fe 89%, #f0f9fc);
+  box-shadow:inset 1px 0 0 #ffffffc9,inset -1px 0 0 #ffffffc9;
+}
+[data-variant="cards-c"] .labels { inset:16px 16px calc(16px + var(--field-tail)) }
+[data-variant="cards-c"] .top-label { top:0; left:calc(50% - 3px) }
+[data-variant="cards-c"] .bottom-label { bottom:0; left:calc(50% - 3px) }
+[data-variant="cards-c"] .left-label { left:10px }
+[data-variant="cards-c"] .right-label { right:10px; top:calc(50% - 1px) }
+[data-variant="cards-c"] .field {
+  left:calc(50% - 89.5px);
+  top:calc((100% - var(--field-tail)) / 2 - 89px);
+}
+[data-variant="cards-c"] .mover > img { left:-6px; top:-6px }
 
 .top-island { padding-bottom:0 }
 .product-preview, .mobile .product-preview {

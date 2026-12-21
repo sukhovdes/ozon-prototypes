@@ -1,8 +1,10 @@
 // Each study owns only its own scope and offline cache.
 const base=new URL(self.registration.scope);
 const prefix='ozon-picker-'+base.pathname.split('/').filter(Boolean).pop()+'-';
-const cacheName=prefix+'20261221-3';
+const glass=base.pathname.endsWith('/cards-c/');
+const cacheName=prefix+(glass?'glass-303-1820':'20261221-3');
 const files=[
+ ...(glass?['../assets/v09-04-dots.svg','../assets/v09-05-mover.svg']:[]),
  'index.html','manifest.json','../cards-ui/app.js','../cards-ui/styles.css',
  '../peek/styles.css','../peek/components.css','../peek/model.js','../peek/data.js',
  ...['install-share.svg','intro-sequence-v1.js','onest.woff2','qr-encoder-v1.js','qr-share-v2.js',
@@ -21,7 +23,7 @@ self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=='GET'||url.origin!==base.origin)return;
  url.search='';
- const key=url.href===base.href?files[0]:url.href;
+ const key=url.href===base.href?new URL('index.html',base).href:url.href;
  if(!files.includes(key))return;
  event.respondWith((async()=>{
   const cache=await caches.open(cacheName);

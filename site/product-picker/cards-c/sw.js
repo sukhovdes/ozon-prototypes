@@ -1,1 +1,1 @@
-importScripts('../cards-ui/worker.js?v=cards-20261221-3');
+importScripts('../cards-ui/worker.js?v=glass-303-1820');
