@@ -165,5 +165,16 @@
     "menuOrder": -1,
     "file": "variants/v19-next/index.html",
     "revision": "fund-cta-20261210"
+  },
+  {
+    "id": "v20",
+    "title": "Карусель продуктов",
+    "note": "У парных карточек виден край соседнего продукта. Переключение свайпом, нажатием на край или на индикаторы.",
+    "app": "peek",
+    "hidden": false,
+    "experimental": true,
+    "menuOrder": -0.5,
+    "file": "peek/index.html",
+    "revision": "peek-20261221"
   }
 ]

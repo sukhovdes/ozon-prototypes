@@ -1,0 +1,19 @@
+{
+  "id": "/product-picker/peek/",
+  "name": "Подбор продукта · Карусель",
+  "short_name": "Карусель",
+  "lang": "ru",
+  "start_url": "/product-picker/peek/",
+  "scope": "/product-picker/peek/",
+  "display": "standalone",
+  "background_color": "#e6efff",
+  "theme_color": "#e6efff",
+  "icons": [
+    {
+      "src": "/product-picker/assets/v09-00-safecc1.png",
+      "sizes": "1080x1080",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
