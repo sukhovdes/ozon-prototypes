@@ -126,8 +126,8 @@
     radial-gradient(ellipse 60% 24% at 24% 51%,#c7efff,transparent 100%),
     var(--floor);
 }
-/* Let the device clip the carousel so the shadow can extend vertically. */
-[data-variant="cards-e"] .product-preview { overflow:visible }
+/* Clip offscreen slides horizontally but keep the shadow above and below. */
+[data-variant="cards-e"] .product-preview { overflow:clip visible }
 [data-variant="cards-e"] .product-card-view::before {
   background:
     linear-gradient(130deg,#ffffff91,transparent 29%,#ffffff38 52%,transparent 73%,#ffffff70),
