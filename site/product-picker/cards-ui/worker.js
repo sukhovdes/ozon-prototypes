@@ -1,7 +1,7 @@
 // Each study owns only its own scope and offline cache.
 const base=new URL(self.registration.scope);
 const prefix='ozon-picker-'+base.pathname.split('/').filter(Boolean).pop()+'-';
-const cacheName=prefix+'20261221-1';
+const cacheName=prefix+'20261221-2';
 const files=[
  'index.html','manifest.json','../cards-ui/app.js','../cards-ui/styles.css',
  '../peek/styles.css','../peek/components.css','../peek/model.js','../peek/data.js',

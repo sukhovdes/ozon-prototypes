@@ -9,8 +9,7 @@
 
 .top-island { padding-bottom:0 }
 .product-preview, .mobile .product-preview {
-  --side:16px;
-  --paired-side:40px;
+  --side:40px;
   --inside:12px;
   padding-inline:var(--side);
   height:298px;
@@ -24,11 +23,12 @@
   .tooltip p { font-size:14px }
 }
 .product-card { height:calc(132px + var(--product-copy-height,124px)) }
-.product-action { top:calc(76px + var(--product-copy-height,124px)); padding-inline:14px }
-.product-card-view {
+.product-action { top:calc(76px + var(--product-copy-height,124px)); padding-inline:12px }
+.product-card .product-card-view {
+  width:100%;
   height:100%;
   align-content:start;
-  padding-inline:16px;
+  padding-inline:var(--inside);
   isolation:isolate;
 }
 .product-card-view::before {
@@ -45,22 +45,15 @@
   background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.82) 100%);
   box-shadow:inset 0 -4px 32px 1px #ffffffc2;
 }
-.product-card-view.paired {
-  width:calc(100% - 2 * (var(--paired-side) - var(--side)));
-  padding-inline:var(--inside);
-}
-.product-card:has(.paired[aria-hidden=false]) .product-action {
-  padding-inline:calc(var(--paired-side) - var(--side) + 12px);
-}
 .paired .product-copy { opacity:var(--copy-opacity,1); transition:opacity 240ms ease-out }
 .swiping .paired .product-copy,.placing .product-copy { transition:none }
 .open-product.investment-account { padding-inline:14px }
 @media (max-width:374px) {
-  .product-preview,.mobile .product-preview { --paired-side:32px; --inside:10px }
+  .product-preview,.mobile .product-preview { --side:32px; --inside:10px }
   .open-product.investment-account { font-size:15px; padding-inline:10px }
 }
 @media (max-width:350px) {
-  .product-preview,.mobile .product-preview { --paired-side:28px; --side:8px; --inside:10px }
+  .product-preview,.mobile .product-preview { --side:28px; --inside:10px }
   .open-product.investment-account { font-size:14px; padding-inline:8px }
   .product-description { font-size:15px; line-height:21px }
   .product-rate { font-size:24px }
