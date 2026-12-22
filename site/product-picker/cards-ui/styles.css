@@ -130,7 +130,7 @@
 [data-variant="cards-e"] .product-pagination button {
   box-sizing:content-box;
   height:10px;
-  padding:8px 3px 24px;
+  padding:14px 3px 18px;
 }
 /* Extend the two tap targets outwards without spreading the dots. */
 [data-variant="cards-e"] .product-pagination button:first-child { padding-left:31px }
