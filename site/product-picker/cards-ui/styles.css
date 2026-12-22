@@ -135,3 +135,12 @@
 /* Extend the two tap targets outwards without spreading the dots. */
 [data-variant="cards-e"] .product-pagination button:first-child { padding-left:31px }
 [data-variant="cards-e"] .product-pagination button:last-child { padding-right:31px }
+
+/* Scale the artwork independently of the intro nudge and drag coordinates. */
+[data-variant="cards-e"] .mover > img {
+  transition:scale 160ms ease-out;
+}
+[data-variant="cards-e"] .dragging .mover > img {
+  scale:1.12;
+  transition-duration:120ms;
+}

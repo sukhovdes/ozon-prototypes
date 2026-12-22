@@ -2,7 +2,7 @@
 const base=new URL(self.registration.scope);
 const variant=base.pathname.split('/').filter(Boolean).pop();
 const prefix='ozon-picker-'+variant+'-';
-const revisions={'cards-c':'field-303-1962','cards-d':'compact-20261221','cards-e':'pager-20261222-2'};
+const revisions={'cards-c':'field-303-1962','cards-d':'compact-20261221','cards-e':'press-20261222'};
 const revision=revisions[variant];
 const cacheName=prefix+(revision||'20261221-3');
 const files=[
