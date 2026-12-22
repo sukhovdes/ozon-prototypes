@@ -1,1 +1,1 @@
-importScripts('../cards-ui/worker.js?v=carousel-20261221-5');
+importScripts('../cards-ui/worker.js?v=pager-20261222');
